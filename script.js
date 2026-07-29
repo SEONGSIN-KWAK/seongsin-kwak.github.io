@@ -4,6 +4,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const status = document.querySelector('#game-status');
   const waveDisplay = document.querySelector('#wave-display');
   const scoreDisplay = document.querySelector('#game-score');
+  const highScoreDisplay = document.querySelector('#game-high-score');
   const gameControls = document.querySelector('#game-controls');
 
   if (year) year.textContent = String(new Date().getFullYear());
@@ -15,6 +16,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const enemies = [];
   const player = { x: 0.12, y: 0.5, speed: 0.85, alive: true };
   let score = 0;
+  let highScore = 0;
   let running = false;
   let paused = false;
   let animationFrame = 0;
@@ -31,6 +33,14 @@ document.addEventListener('DOMContentLoaded', () => {
   const setStatus = (value) => { status.textContent = value; };
   const setScore = () => {
     if (scoreDisplay) scoreDisplay.textContent = String(score).padStart(6, '0');
+    if (score > highScore) {
+      highScore = score;
+      try { window.localStorage.setItem('flight-high-score', String(highScore)); } catch (error) { /* storage unavailable */ }
+    }
+    setHighScore();
+  };
+  const setHighScore = () => {
+    if (highScoreDisplay) highScoreDisplay.textContent = String(highScore).padStart(6, '0');
   };
   const setWave = () => {
     if (waveDisplay) waveDisplay.textContent = `${String(currentWave).padStart(2, '0')} / ${MAX_WAVES}`;
@@ -90,6 +100,7 @@ document.addEventListener('DOMContentLoaded', () => {
     playerMissiles.length = 0;
     enemyMissiles.length = 0;
     score = 0;
+    try { highScore = Number(window.localStorage.getItem('flight-high-score') || 0); } catch (error) { highScore = 0; }
     currentWave = 1;
     countdownSeconds = 0;
     waveTransitioning = false;
@@ -100,6 +111,7 @@ document.addEventListener('DOMContentLoaded', () => {
     clearEntities();
     setScore();
     setWave();
+    setHighScore();
   };
   const startWaveCountdown = () => {
     if (waveTransitioning || currentWave >= MAX_WAVES) return;
