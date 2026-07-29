@@ -29,25 +29,25 @@
         <a class="button" href="#projects">Explore work <span aria-hidden="true">→</span></a>
       </section>
 
-      <section id="about" class="content-section" aria-labelledby="about-title">
+      <section id="about" class="content-section" data-profile-status="private" aria-labelledby="about-title">
         <p class="eyebrow">01 / ABOUT</p>
         <h2 id="about-title">Professional profile</h2>
         <p class="section-copy">Selected professional and technical information will be presented here after content approval.</p>
       </section>
 
-      <section id="research" class="content-section" aria-labelledby="research-title">
+      <section id="research" class="content-section" data-profile-status="private" aria-labelledby="research-title">
         <p class="eyebrow">02 / RESEARCH</p>
         <h2 id="research-title">Research & interests</h2>
         <p class="section-copy">Research topics and publications will be added only from approved source material.</p>
       </section>
 
-      <section id="experience" class="content-section" aria-labelledby="experience-title">
+      <section id="experience" class="content-section" data-profile-status="private" aria-labelledby="experience-title">
         <p class="eyebrow">03 / EXPERIENCE</p>
         <h2 id="experience-title">Experience</h2>
         <p class="section-copy">A concise experience timeline will be added without unpublished personal details.</p>
       </section>
 
-      <section id="projects" class="content-section" aria-labelledby="projects-title">
+      <section id="projects" class="content-section" data-profile-status="private" aria-labelledby="projects-title">
         <p class="eyebrow">04 / PROJECTS</p>
         <h2 id="projects-title">Selected projects</h2>
         <p class="section-copy">Project summaries and approved visual assets will be added in a later loop.</p>
@@ -56,13 +56,33 @@
       <section id="games" class="content-section game-preview" aria-labelledby="games-title">
         <p class="eyebrow">05 / GAMES</p>
         <h2 id="games-title">Flight simulation</h2>
-        <div class="game-placeholder" role="status">
-          <span class="status-dot" aria-hidden="true"></span>
-          <span>Game module prepared — implementation pending</span>
+        <div class="game-shell">
+          <div class="game-hud" aria-label="Game status">
+            <div><span class="hud-label">STATUS</span><strong id="game-status">READY</strong></div>
+            <div><span class="hud-label">WAVE</span><strong id="wave-display">01 / 10</strong></div>
+            <div><span class="hud-label">SCORE</span><strong>000000</strong></div>
+          </div>
+          <div id="game-stage" class="game-stage" role="application" aria-label="Flight simulation game area">
+            <span class="stage-grid" aria-hidden="true"></span>
+            <span class="game-placeholder" role="status"><span class="status-dot" aria-hidden="true"></span>Game module prepared — implementation pending</span>
+          </div>
+          <div id="game-controls" class="game-controls" aria-label="Game controls">
+            <button type="button" data-game-action="start">Start</button>
+            <button type="button" data-game-action="pause">Pause</button>
+            <button type="button" data-game-action="restart">Restart</button>
+          </div>
+          <div class="touch-controls" aria-label="Touch controls">
+            <button type="button" data-touch-direction="up" aria-label="Move up">▲</button>
+            <button type="button" data-touch-direction="left" aria-label="Move left">◀</button>
+            <button type="button" data-touch-direction="fire" aria-label="Fire">●</button>
+            <button type="button" data-touch-direction="right" aria-label="Move right">▶</button>
+            <button type="button" data-touch-direction="down" aria-label="Move down">▼</button>
+          </div>
+          <p id="game-instructions" class="game-instructions">Keyboard: Arrow keys / WASD to move · Space to fire · Touch controls will be available on mobile.</p>
         </div>
       </section>
 
-      <section id="contact" class="content-section" aria-labelledby="contact-title">
+      <section id="contact" class="content-section" data-profile-status="private" aria-labelledby="contact-title">
         <p class="eyebrow">06 / CONTACT</p>
         <h2 id="contact-title">Contact</h2>
         <p class="section-copy">Contact details will be shown only after explicit approval.</p>
